@@ -1,0 +1,3 @@
+# A local override next to the shipped defaults (e.g. the Solr core of one installation)
+/settings/exp_find_relevance.ini.append.php
+/vendor/

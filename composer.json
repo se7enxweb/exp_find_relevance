@@ -1,0 +1,46 @@
+{
+    "name": "se7enxweb/exp_find_relevance",
+    "description": "Exponential Find Relevance: named relevance profiles for ezfind (Solr) searches - recency decay with a half-life, a relative or absolute minimum score, exact and phrase title boosts, per-class boosts - usable from templates and content/search, with an explain view that compares rankings and shows Solr's score explanation.",
+    "type": "exponential-extension",
+    "version": "1.0.0",
+    "keywords": [
+        "Exponential",
+        "extension",
+        "ezfind",
+        "solr",
+        "search",
+        "relevance",
+        "ranking",
+        "boost",
+        "recency"
+    ],
+    "homepage": "https://github.com/se7enxweb/exp_find_relevance",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_find_relevance/issues",
+        "source": "https://github.com/se7enxweb/exp_find_relevance",
+        "docs": "https://github.com/se7enxweb/exp_find_relevance/tree/main/doc",
+        "security": "https://github.com/se7enxweb/exp_find_relevance/blob/main/SECURITY.md"
+    },
+    "require": {
+        "php": ">=7.4",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "suggest": {
+        "se7enxweb/ezfind": "The Solr search engine the profiles apply to (fetch ezfind search, content/search)",
+        "se7enxweb/exp_request_shield": "Limits the explain view's form posts (rules/exp-find-relevance.rules)"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "exp_find_relevance",
+        "ezpublish-legacy-extension-name": "exp_find_relevance"
+    }
+}

@@ -1,0 +1,16 @@
+# exp_find_relevance: the explain view for request-shield (https://github.com/se7enxweb/exp_request_shield).
+#
+# Copy this file next to your main rule file (settings/request-shield/) and include it there, after
+# "include exponential.rules":
+#
+#     include     exp-find-relevance.rules
+#
+# exp_find_relevance/explain is an administration page (policy exp_find_relevance/explain). Its form posts once,
+# with the form token, and is redirected to the same view with view parameters. Every view sends up to three
+# Solr requests, so the posts and views get a budget per visitor.
+
+[EXP-FIND-RELEVANCE-POST]    allow POST **/exp_find_relevance/explain                       # the explain form; nothing else of exp_find_relevance posts
+[EXP-FIND-RELEVANCE-BUDGET]  limit findrelevance 120/hour at **/exp_find_relevance/explain** # 120 explain views an hour per visitor, then 429
+expect POST /admin/exp_find_relevance/explain                             answered
+expect GET  /admin/exp_find_relevance/explain/(profile)/news  times 120   answered
+expect GET  /admin/exp_find_relevance/explain/(profile)/news  times 121   429

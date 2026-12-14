@@ -1,0 +1,71 @@
+/*
+ * exp_find_relevance: the explain view. Colors, spacing and radius come from the admin design's tokens
+ * (--a4-*) with neutral fallbacks, so the page follows light and dark mode where the design has both.
+ */
+.exp-fr {
+  --exp-fr-gap: var(--a4-space-4, 1rem);
+  --exp-fr-gap-s: var(--a4-space-2, 0.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--exp-fr-gap);
+  color: var(--a4-ink, CanvasText);
+}
+.exp-fr .a4-card {
+  background-color: var(--a4-card, Canvas);
+  border: 1px solid var(--a4-line, GrayText);
+  border-radius: var(--a4-radius, 0.5rem);
+  padding: var(--exp-fr-gap);
+}
+.exp-fr-muted { color: var(--a4-muted, GrayText); }
+.exp-fr-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--exp-fr-gap);
+}
+.exp-fr-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--exp-fr-gap-s);
+  flex: 1 1 16rem;
+}
+.exp-fr-field-small { flex: 0 0 6rem; }
+.exp-fr-field input,
+.exp-fr-field select {
+  min-height: var(--a4-control-h, 2.25rem);
+  color: inherit;
+  background-color: var(--a4-soft, Field);
+  border: 1px solid var(--a4-line-strong, GrayText);
+  border-radius: var(--a4-radius-s, 0.25rem);
+  padding: 0 var(--exp-fr-gap-s);
+}
+.exp-fr-params {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--exp-fr-gap-s) var(--exp-fr-gap);
+  margin: 0;
+}
+.exp-fr-params dt { font-weight: var(--a4-weight-heading, 600); }
+.exp-fr-params dd { margin: 0; overflow-wrap: anywhere; }
+.exp-fr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+  gap: var(--exp-fr-gap);
+}
+.exp-fr-side { min-width: 0; overflow-x: auto; }
+.exp-fr-table { width: 100%; }
+.exp-fr-num { text-align: right; white-space: nowrap; }
+.exp-fr-up { color: var(--a4-ok, inherit); font-weight: var(--a4-weight-heading, 600); }
+.exp-fr-down { color: var(--a4-bad, inherit); font-weight: var(--a4-weight-heading, 600); }
+.exp-fr-new { color: var(--a4-accent-text, inherit); }
+.exp-fr-explain summary { cursor: pointer; color: var(--a4-accent-text, inherit); font-size: var(--a4-text-s, 0.875rem); }
+.exp-fr-explain pre {
+  font-size: var(--a4-text-xs, 0.75rem);
+  white-space: pre-wrap;
+  max-height: 24rem;
+  overflow: auto;
+  background-color: var(--a4-soft, Canvas);
+  border-radius: var(--a4-radius-s, 0.25rem);
+  padding: var(--exp-fr-gap-s);
+}
+.exp-fr-cutoff { margin: 0; }
